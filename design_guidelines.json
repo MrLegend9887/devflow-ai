@@ -1,0 +1,161 @@
+{
+  "brand": {
+    "name": "DevFlow AI",
+    "tagline": "Provider-Independent AI Agent Orchestration for Software Engineers",
+    "design_personality": "Linear / Vercel / Raycast-tier craft. Tactical dark-first precision, high information density with crystal readability, razor 1px borders, subtle violet accents, zero AI slop gradients."
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Geist Variable, -apple-system, BlinkMacSystemFont, sans-serif",
+      "body": "Geist Variable, -apple-system, BlinkMacSystemFont, sans-serif",
+      "mono": "Geist Mono Variable, JetBrains Mono Variable, monospace"
+    },
+    "scale_px": {
+      "display": 36,
+      "h1": 28,
+      "h2": 22,
+      "h3": 18,
+      "body": 14,
+      "caption": 12
+    },
+    "rules": {
+      "headings": "tracking-tight font-semibold text-[#FAFAFA]",
+      "subheadings": "tracking-normal font-medium text-[#A1A1AA]",
+      "body": "text-[14px] leading-relaxed text-[#D4D4D8]",
+      "code_and_logs": "font-mono text-[12px] leading-snug tracking-tight",
+      "labels_and_badges": "text-[11px] font-medium tracking-wide uppercase"
+    }
+  },
+  "colors": {
+    "accent": "#8B5CF6",
+    "on_accent": "#FFFFFF",
+    "accent_subtle": "rgba(139, 92, 246, 0.12)",
+    "accent_border": "rgba(139, 92, 246, 0.35)",
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#09090B",
+        "on_bg": "#FAFAFA",
+        "on_bg_muted": "#A1A1AA",
+        "roles": {
+          "link": "#A78BFA",
+          "error": "#EF4444",
+          "success": "#22C55E",
+          "warning": "#F59E0B"
+        }
+      },
+      {
+        "name": "sidebar",
+        "kind": "solid",
+        "bg": "#0D0D10",
+        "on_bg": "#FAFAFA",
+        "on_bg_muted": "#858591"
+      },
+      {
+        "name": "card",
+        "kind": "solid",
+        "bg": "#141418",
+        "on_bg": "#FAFAFA",
+        "on_bg_muted": "#A1A1AA"
+      },
+      {
+        "name": "card_hover",
+        "kind": "solid",
+        "bg": "#1A1A20",
+        "on_bg": "#FAFAFA",
+        "on_bg_muted": "#D4D4D8"
+      },
+      {
+        "name": "terminal_log",
+        "kind": "solid",
+        "bg": "#0A0A0D",
+        "on_bg": "#E4E4E7",
+        "on_bg_muted": "#71717A"
+      },
+      {
+        "name": "badge_running",
+        "kind": "solid",
+        "bg": "#1E1838",
+        "on_bg": "#C4B5FD",
+        "on_bg_muted": "#A78BFA"
+      },
+      {
+        "name": "badge_success",
+        "kind": "solid",
+        "bg": "#0D2818",
+        "on_bg": "#86EFAC",
+        "on_bg_muted": "#4ADE80"
+      },
+      {
+        "name": "badge_warning",
+        "kind": "solid",
+        "bg": "#2A1D0B",
+        "on_bg": "#FDE047",
+        "on_bg_muted": "#FACC15"
+      },
+      {
+        "name": "badge_error",
+        "kind": "solid",
+        "bg": "#2D1214",
+        "on_bg": "#FCA5A5",
+        "on_bg_muted": "#F87171"
+      }
+    ],
+    "status_mapping": {
+      "Running": { "bg": "#1E1838", "text": "#C4B5FD", "dot": "#8B5CF6", "border": "#4C1D95" },
+      "Queued": { "bg": "#1C1C24", "text": "#CBD5E1", "dot": "#94A3B8", "border": "#334155" },
+      "Pending": { "bg": "#18181B", "text": "#A1A1AA", "dot": "#71717A", "border": "#27272A" },
+      "Blocked": { "bg": "#2A1D0B", "text": "#FDE047", "dot": "#EAB308", "border": "#713F12" },
+      "Failed": { "bg": "#2D1214", "text": "#FCA5A5", "dot": "#EF4444", "border": "#7F1D1D" },
+      "Completed": { "bg": "#0D2818", "text": "#86EFAC", "dot": "#22C55E", "border": "#14532D" },
+      "Available": { "bg": "#0D2818", "text": "#86EFAC", "dot": "#22C55E", "border": "#14532D" },
+      "Busy": { "bg": "#1E1838", "text": "#C4B5FD", "dot": "#8B5CF6", "border": "#4C1D95" },
+      "Offline": { "bg": "#18181B", "text": "#71717A", "dot": "#52525B", "border": "#27272A" },
+      "Error": { "bg": "#2D1214", "text": "#FCA5A5", "dot": "#EF4444", "border": "#7F1D1D" }
+    }
+  },
+  "entry_surfaces": {
+    "/": "command center dashboard — high-density KPI row, active project grid, live agent status & execution timeline",
+    "/projects": "developer project catalog — quick filter/search, dual grid/list view with stack badges and execution health",
+    "/projects/:id": "project deep-dive — tabbed cockpit with overview, task kanban, dedicated agents, memory banks and git diffs",
+    "/tasks": "orchestration kanban board — multi-column task pipeline with priority tags, model tags, and live execution triggers",
+    "/agents": "orchestrated agent fleet — provider status cards, model capability matrices, success rates and routing controls",
+    "/providers": "LLM infrastructure hub — Anthropic/Google/OpenAI masked API key manager with latency test ping and model discovery",
+    "/executions": "live execution telemetry — split view with timeline logs, stdout/stderr streams, token metrics, and git diff inspector",
+    "/memory": "project architectural memory — instructions, execution learnings, and RFC decision logs with rationale & alternatives",
+    "/approvals": "safety gateway — critical action approval queue with risk scoring, diff inspection, and one-click accept/reject",
+    "/logs": "structured audit trail — high-speed search and filterable developer activity telemetry",
+    "/settings": "workspace & security preferences — git integrations, webhooks, rate limits, and provider defaults"
+  },
+  "layout_and_grids": {
+    "app_shell": "fixed persistent sidebar (240px) + sticky topbar (56px) + fluid main container with max-w-[1600px] mx-auto p-6 md:p-8",
+    "card_borders": "1px solid #27272A hover:border-[#3F3F46] transition-colors rounded-lg",
+    "kpi_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4",
+    "project_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5",
+    "kanban_columns": "grid grid-cols-1 md:grid-cols-3 xl:grid-cols-6 gap-3.5 min-w-[1200px] overflow-x-auto pb-4",
+    "log_viewer": "rounded-lg border border-[#27272A] bg-[#0A0A0D] font-mono text-[12px] p-4 overflow-y-auto max-h-[520px]"
+  },
+  "motion_and_interactions": {
+    "hover_lift": "hover:-translate-y-[1px] transition-transform duration-150 ease-out",
+    "button_press": "active:scale-[0.98] transition-transform duration-100",
+    "transitions": "transition-colors duration-150 ease-in-out",
+    "pulse_dot": "animate-pulse"
+  },
+  "accessibility": {
+    "data_testid_convention": "all interactive elements must carry data-testid in kebab-case (e.g., data-testid='nav-overview-link', data-testid='create-project-button', data-testid='task-card-run-action')",
+    "contrast_compliance": "all text meets WCAG AA (4.5:1 minimum on solid #09090B and #141418 backgrounds)",
+    "focus_rings": "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B]"
+  },
+  "instructions_to_main_agent": [
+    "Apply dark mode by setting class='dark' on the root html element in index.html.",
+    "Use Geist Variable for sans headings & body, and Geist Mono Variable for technical data, code, IDs, logs and timestamps.",
+    "Ensure all 11 core routes work seamlessly with real mock/persisted seed data: Overview, Projects, Project Detail, Tasks Kanban, Agents, Providers, Executions, Project Memory, Approvals, Activity Logs, and Settings.",
+    "Implement terminal log viewer with syntax highlighted tokens (INFO in cyan/blue, WARN in amber, ERROR in red, SUCCESS in green, timestamps in zinc-500).",
+    "Include a rich test connection action on Providers with mock ping latency (e.g. Anthropic: 142ms, OpenAI: 118ms, Google AI: 96ms).",
+    "On Approvals, provide Risk Badges (Low/Medium/High/Critical) with code diff previews and confirm modal.",
+    "On Project Memory, support tabs for Instructions, Documentation, Execution Memory, and Architectural Decisions (Decision, Rationale, Alternatives, Date).",
+    "On Task Kanban, support drag/click status progression, creating tasks, setting model/agent assignments, and viewing task execution history.",
+    "Every button, input, tab, card, and modal must have explicit data-testid attributes for automated testing."
+  ]
+}
