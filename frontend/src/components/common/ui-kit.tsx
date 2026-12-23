@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { AlertTriangle, Inbox, RotateCw } from "lucide-react";
-import { Hexagon } from "lucide-react";
+import { Hexagon, Plug } from "lucide-react";
 import { SiAnthropic, SiGooglegemini } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -124,6 +124,10 @@ export function ProviderLogo({ type, size = 32 }: { type: ProviderType | undefin
     anthropic: { bg: "#D97757", node: <SiAnthropic size={inner} color="#191919" /> },
     google: { bg: "#1A2540", node: <SiGooglegemini size={inner} color="#8AB4F8" /> },
     openai: { bg: "#F4F4F5", node: <Hexagon size={inner} color="#111" strokeWidth={2.4} /> },
+    mock: {
+      bg: "#27272A",
+      node: <Plug size={inner} color="#A1A1AA" />,
+    },
   };
   const s = type ? styles[type] : { bg: "#27272A", node: null };
   return (

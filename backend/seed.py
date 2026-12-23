@@ -39,6 +39,14 @@ async def seed_providers() -> None:
                 "gpt-4.1",
             ],
         },
+        {
+            "name": "DevFlow Mock",
+            "provider_type": "mock",
+            "description": "Local simulated provider for development and orchestration testing. No external AI API is used.",
+            "models": [
+                "devflow-mock-v1",
+            ],
+        },
     ]
 
     for config in provider_configs:

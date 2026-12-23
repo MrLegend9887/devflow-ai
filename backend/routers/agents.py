@@ -1,4 +1,10 @@
-import re
+
+from cryptography.fernet import InvalidToken
+
+from providers.anthropic_provider import test_anthropic_connection
+
+from providers.mock_provider import test_mock_connection
+
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException
@@ -9,13 +15,6 @@ from lib.db import db
 from models.domain import Agent, AgentCreate, EnabledUpdate, Provider, ProviderKeyUpdate, ProviderTestResult
 
 router = APIRouter(tags=["agents", "providers"])
-
-# Expected key shapes per provider. This is a format check only — no live provider call is made.
-KEY_PATTERNS = {
-    "anthropic": (re.compile(r"^sk-ant-[A-Za-z0-9_\-]{20,}$"), "sk-ant-…"),
-    "openai": (re.compile(r"^sk-(proj-)?[A-Za-z0-9_\-]{20,}$"), "sk-… or sk-proj-…"),
-    "google": (re.compile(r"^AIza[0-9A-Za-z_\-]{35}$"), "AIza… (39 chars)"),
-}
 
 
 # ---------------- Agents ----------------
@@ -109,22 +108,119 @@ async def remove_provider_key(id: str):
 
 @router.post("/providers/{id}/test", response_model=ProviderTestResult)
 async def test_provider(id: str):
-    doc = await get_or_404("providers", id, "Provider")
-    from lib.common import _fernet
+    doc = await db.providers.find_one({"id": id})
+
+    if not doc:
+        raise HTTPException(status_code=404, detail="Provider not found")
+
+    provider_type = doc["provider_type"]
     checked = now_iso()
+
+    # Mock provider: local simulation, no external API request.
+    if provider_type == "mock":
+        ok, message = await test_mock_connection()
+
+        await db.providers.update_one(
+            {"id": id},
+            {
+                "$set": {
+                    "status": "simulated",
+                    "last_checked_at": checked,
+                    "last_check_ok": ok,
+                    "last_check_message": message,
+                    "integration_mode": "simulated",
+                }
+            },
+        )
+
+        await log_activity(
+            "provider",
+            f"Mock provider simulation test: {'passed' if ok else 'failed'}",
+            None,
+            "success" if ok else "error",
+        )
+
+        return ProviderTestResult(
+            ok=ok,
+            message=message,
+            checked_at=checked,
+            mode="simulated",
+        )
+
+    # Only Anthropic has a live integration at this stage.
+    if provider_type != "anthropic":
+        raise HTTPException(
+            status_code=501,
+            detail=f"Live integration for {provider_type} is not implemented yet.",
+        )
+
     if not doc.get("encrypted_key"):
-        ok, msg = False, "No API key configured"
-    else:
-        key = _fernet().decrypt(doc["encrypted_key"].encode()).decode()
-        pattern, hint = KEY_PATTERNS[doc["provider_type"]]
-        ok = bool(pattern.match(key))
-        msg = ("Key format is valid. Live connection test is not enabled yet (placeholder integration)."
-               if ok else f"Key format is invalid — expected {hint}")
-    await db.providers.update_one({"id": id}, {"$set": {
-        "last_checked_at": checked, "last_check_ok": ok, "last_check_message": msg,
-        "status": "connected" if ok else ("invalid" if doc.get("encrypted_key") else "not_configured")}})
-    await log_activity("provider", f"{doc['name']} key check: {'passed' if ok else 'failed'}", None, "success" if ok else "error")
-    return ProviderTestResult(ok=ok, message=msg, checked_at=checked)
+        await db.providers.update_one(
+            {"id": id},
+            {
+                "$set": {
+                    "status": "not_configured",
+                    "last_checked_at": checked,
+                    "last_check_ok": False,
+                    "last_check_message": "No API key configured.",
+                    "integration_mode": "live",
+                }
+            },
+        )
+
+        return ProviderTestResult(
+            ok=False,
+            message="No API key configured.",
+            checked_at=checked,
+            mode="live",
+        )
+
+    from lib.common import _fernet
+
+    try:
+        key = _fernet().decrypt(
+            doc["encrypted_key"].encode()
+        ).decode()
+
+    except InvalidToken:
+        raise HTTPException(
+            status_code=500,
+            detail="Stored API credential could not be decrypted.",
+        )
+
+    ok, message, credential_invalid = await test_anthropic_connection(key)
+
+    updates = {
+        "last_checked_at": checked,
+        "last_check_ok": ok,
+        "last_check_message": message,
+        "integration_mode": "live",
+    }
+
+    if ok:
+        updates["status"] = "connected"
+    elif credential_invalid:
+        updates["status"] = "invalid"
+
+    await db.providers.update_one(
+        {"id": id},
+        {"$set": updates},
+    )
+
+    await log_activity(
+        "provider",
+        f"Anthropic connection test: {'passed' if ok else 'failed'}",
+        None,
+        "success" if ok else "error",
+    )
+
+    return ProviderTestResult(
+        ok=ok,
+        message=message,
+        checked_at=checked,
+        mode="live",
+    )
+
 
 
 @router.patch("/providers/{id}/enabled", response_model=Provider)

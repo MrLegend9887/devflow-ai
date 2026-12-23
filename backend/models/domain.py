@@ -15,9 +15,9 @@ ProjectStatus = Literal["active", "paused", "archived"]
 Priority = Literal["low", "medium", "high", "critical"]
 TaskStatus = Literal["pending", "queued", "running", "blocked", "failed", "completed", "cancelled"]
 AgentStatus = Literal["available", "busy", "offline", "error"]
-ProviderType = Literal["anthropic", "google", "openai"]
-ProviderStatus = Literal["connected", "not_configured", "invalid"]
+ProviderType = Literal["anthropic", "google", "openai", "mock"]
 ExecutionStatus = Literal["queued", "running", "completed", "failed", "interrupted"]
+ProviderStatus = Literal["connected", "not_configured", "invalid", "simulated"]
 MemoryType = Literal["instruction", "documentation", "execution", "decision"]
 RiskLevel = Literal["low", "medium", "high", "critical"]
 ApprovalStatus = Literal["pending", "approved", "rejected"]
@@ -118,7 +118,7 @@ class Provider(BaseModel):
     last_checked_at: Optional[str] = None
     last_check_ok: Optional[bool] = None
     last_check_message: Optional[str] = None
-    integration_mode: Literal["placeholder", "live"] = "placeholder"
+    integration_mode: Literal["placeholder", "live", "simulated"] = "placeholder"
     created_at: str = Field(default_factory=now_iso)
 
 
@@ -130,7 +130,7 @@ class ProviderTestResult(BaseModel):
     ok: bool
     message: str
     checked_at: str
-    mode: Literal["format_check"] = "format_check"
+    mode: Literal["live", "simulated"] = "live"
 
 
 # ---------- Executions ----------

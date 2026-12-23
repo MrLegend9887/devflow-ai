@@ -1,5 +1,6 @@
 ﻿import { Routes, Route, Navigate } from "react-router-dom";
 
+import Providers from "@/pages/Providers";
 import AppShell from "@/components/layout/AppShell";
 import Overview from "@/pages/Overview";
 import Projects from "@/pages/Projects";
@@ -41,7 +42,7 @@ export default function App() {
 
         <Route path="tasks" element={<PendingPage title="Tasks" />} />
         <Route path="agents" element={<PendingPage title="Agents" />} />
-        <Route path="providers" element={<PendingPage title="Providers" />} />
+        <Route path="providers" element={<Providers />} />
         <Route path="executions" element={<PendingPage title="Executions" />} />
         <Route path="executions/:id" element={<PendingPage title="Execution Details" />} />
         <Route path="memory" element={<PendingPage title="Project Memory" />} />

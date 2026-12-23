@@ -19,9 +19,9 @@ export type TaskStatus =
 
 export type AgentStatus = "available" | "busy" | "offline" | "error";
 
-export type ProviderType = "anthropic" | "google" | "openai";
+export type ProviderType = "anthropic" | "google" | "openai" | "mock";
 
-export type ProviderStatus = "connected" | "not_configured" | "invalid";
+export type ProviderStatus = "connected" | "not_configured" | "invalid" | "simulated";
 
 export type ExecutionStatus =
   | "queued"
@@ -153,7 +153,7 @@ export interface Provider {
   last_checked_at: string | null;
   last_check_ok: boolean | null;
   last_check_message: string | null;
-  integration_mode: "placeholder" | "live";
+  integration_mode: "placeholder" | "live" | "simulated";
   created_at: string;
 }
 
@@ -161,7 +161,7 @@ export interface ProviderTestResult {
   ok: boolean;
   message: string;
   checked_at: string;
-  mode: "format_check";
+  mode: "live" | "simulated";
 }
 
 // ---------- Executions ----------
